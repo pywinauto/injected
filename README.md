@@ -84,7 +84,9 @@ set PATH=C:\Qt\5.15.2\msvc2019\bin;C:\Qt\5.15.2\msvc2019_64\bin;C:\Qt\6.9.3\msvc
 
 If CMake still cannot find Qt, verify the paths contain `lib/cmake/Qt5` and `lib/cmake/Qt6` subdirectories.
 
-The Qt5 and Qt6 servers are built from the same sources, in `backends/qt`. `backends/qt5` and `backends/qt6` only select the version of Qt. Where the code has to differ, use `QT_VERSION_CHECK`.
+The Qt5 and Qt6 servers are built from the same sources, in `backends/qt`.
+`backends/qt5` and `backends/qt6` only select the version of Qt. Where the code
+has to differ, use `QT_VERSION_CHECK`.
 
 ## License
 
