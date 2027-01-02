@@ -127,8 +127,12 @@ QJsonObject handleSetProperty(QtObjectStore& store, int id, const QString& name,
     const int propIndex = object->metaObject()->indexOfProperty(name.toUtf8().constData());
     if (propIndex >= 0) {
         QMetaProperty prop = object->metaObject()->property(propIndex);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         const QMetaType targetType = prop.metaType();
-        if (converted.metaType() != targetType && converted.canConvert(targetType))
+#else
+        const int targetType = prop.userType();
+#endif
+        if (converted.canConvert(targetType))
             converted.convert(targetType);
         if (prop.isWritable() && prop.write(object, converted))
             return replyOk("value", QJsonObject{{"ok", true}});

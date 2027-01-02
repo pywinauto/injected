@@ -1,3 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 project(Testfile)
-add_subdirectory("src/winmsg_listener")
+
+# qt5_srv: the sources are shared by Qt5 and Qt6
+set(QT_MAJOR_VERSION 5)
+add_subdirectory("../qt/src/winmsg_listener" "src/winmsg_listener")

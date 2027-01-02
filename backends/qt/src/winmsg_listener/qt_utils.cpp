@@ -66,6 +66,15 @@ bool waitForGuiLoop(int totalMs, int pollMs) {
     return false;
 }
 
+bool qtQuickAvailable() {
+#ifdef _WIN32
+    // Qt5Quick.dll or Qt6Quick.dll, like the Qt that this server is built with.
+    return GetModuleHandleW(L"Qt" QT_STRINGIFY(QT_VERSION_MAJOR) L"Quick.dll") != nullptr;
+#else
+    return true;
+#endif
+}
+
 QJsonArray rectToArray(const QRect& rect) {
     return QJsonArray{ rect.x(), rect.y(), rect.width(), rect.height() };
 }
@@ -74,7 +83,7 @@ QJsonValue variantToJson(const QVariant& value) {
     if (!value.isValid())
         return QJsonValue();
 
-    switch (value.metaType().id()) {
+    switch (value.userType()) {
     case QMetaType::Bool:
         return value.toBool();
     case QMetaType::Int:

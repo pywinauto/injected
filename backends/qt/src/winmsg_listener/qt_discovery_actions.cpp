@@ -18,23 +18,7 @@
 #include <QWidget>
 #include <QWindow>
 
-#ifdef Q_OS_WIN
-#include <qt_windows.h>
-#endif
-
 namespace QtBackend {
-
-namespace {
-
-bool qtQuickAvailable() {
-#ifdef Q_OS_WIN
-    return GetModuleHandleW(L"Qt5Quick.dll") != nullptr;
-#else
-    return true;
-#endif
-}
-
-} // namespace
 
 QJsonObject handlePing() {
     QJsonObject result;
@@ -125,6 +109,7 @@ QJsonObject handleElementsChildren(QtObjectStore& store, int parentId) {
 
         // 2.a) QWidget.
         if (QWidget* parentWidget = qobject_cast<QWidget*>(parent)) {
+            // TODO: expose more children with QModelIndex.
             const auto children = parentWidget->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly);
             for (QWidget* widget : children) {
                 if (!widget) continue;

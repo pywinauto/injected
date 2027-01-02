@@ -27,21 +27,9 @@
 #include <QWidget>
 #include <QWindow>
 
-#ifdef Q_OS_WIN
-#include <qt_windows.h>
-#endif
-
 namespace QtBackend {
 
 namespace {
-
-bool qtQuickAvailable() {
-#ifdef Q_OS_WIN
-    return GetModuleHandleW(L"Qt5Quick.dll") != nullptr;
-#else
-    return true;
-#endif
-}
 
 QAbstractItemView* tableViewForId(QtObjectStore& store, int id, QAbstractItemModel** model, QModelIndex* index, int row, int column) {
     QObject* object = store.objectForId(id);
@@ -249,6 +237,7 @@ QJsonObject handleSelect(QtObjectStore& store, const QJsonObject& request) {
         QAbstractItemModel* model = view->model();
         if (!model)
             return replyError(UNSUPPORTED_ACTION, QStringLiteral("View has no model"));
+        // TODO: add QModelIndex support for deeper navigation.
         if (!hasIndex) {
             for (int row = 0; row < model->rowCount(); ++row) {
                 if (model->index(row, 0).data(Qt::DisplayRole).toString() == text) {
@@ -331,7 +320,6 @@ QJsonObject handleCollapse(QtObjectStore& store, const QJsonObject& request) {
             for (int row = 0; row < model->rowCount(); ++row)
                 tree->collapse(model->index(row, 0));
         }
-
         return replyOk("value", QJsonObject{{"ok", true}});
     }
 
