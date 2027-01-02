@@ -33,10 +33,6 @@
 #include <QSpinBox>
 #include <QDoubleSpinBox>
 
-#ifdef Q_OS_WIN
-#include <qt_windows.h>
-#endif
-
 namespace QtBackend {
 
 QString controlTypeFor(QObject* object);
@@ -44,14 +40,6 @@ QString objectValueText(QObject* object);
 QString objectNameText(QObject* object);
 
 namespace {
-
-bool qtQuickAvailable() {
-#ifdef Q_OS_WIN
-    return GetModuleHandleW(L"Qt5Quick.dll") != nullptr;
-#else
-    return true;
-#endif
-}
 
 bool boolProperty(QObject* object, const char* name, bool fallback) {
     if (!object) return fallback;

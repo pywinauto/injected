@@ -14,6 +14,7 @@ namespace QtBackend {
 void dbg(const QString& message);
 int readEnvInt(const wchar_t* name, int defaultValue);
 bool waitForGuiLoop(int totalMs, int pollMs);
+bool qtQuickAvailable();
 
 QJsonArray rectToArray(const QRect& rect);
 QJsonValue variantToJson(const QVariant& value);
